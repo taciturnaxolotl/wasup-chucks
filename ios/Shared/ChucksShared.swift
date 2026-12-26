@@ -52,7 +52,7 @@ public typealias MenuResponse = [String: [VenueMenu]]
 
 // MARK: - Meal Phase
 
-public enum MealPhase: String, CaseIterable, Codable, Sendable {
+public nonisolated enum MealPhase: String, CaseIterable, Codable, Sendable {
     case breakfast = "Breakfast"
     case lunch = "Lunch"
     case dinner = "Dinner"
@@ -88,7 +88,7 @@ public enum MealPhase: String, CaseIterable, Codable, Sendable {
 
 // MARK: - Meal Schedule
 
-public struct MealSchedule: Identifiable, Codable, Sendable {
+public nonisolated struct MealSchedule: Identifiable, Codable, Sendable {
     public nonisolated var id: String { phase.rawValue }
     public let phase: MealPhase
     public let startHour: Int
@@ -533,23 +533,23 @@ public enum ChucksError: Error, LocalizedError, Sendable {
 
 /// Pioneer's public hours feed for Cedarville. One entry per dining location,
 /// each with rows for "SUN", "MON-FRI", "SAT", and so on.
-private struct ServiceHoursLocation: Decodable {
+private nonisolated struct ServiceHoursLocation: Decodable {
     let location: String
     let meals: [ServiceHoursMeal]
 }
 
-private struct ServiceHoursMeal: Decodable {
+private nonisolated struct ServiceHoursMeal: Decodable {
     let hours: [ServiceHoursEntry]
 }
 
-private struct ServiceHoursEntry: Decodable {
+private nonisolated struct ServiceHoursEntry: Decodable {
     let day: String
     let open: String
     let close: String
     let isOpen: Bool
 }
 
-private enum ServiceHoursParser {
+private nonisolated enum ServiceHoursParser {
     /// Weekday numbers match `Calendar.component(.weekday)`: Sunday is 1, Saturday is 7.
     private static let dayNumbers = ["SUN": 1, "MON": 2, "TUE": 3, "WED": 4, "THU": 5, "FRI": 6, "SAT": 7]
 
@@ -629,7 +629,7 @@ private enum ServiceHoursParser {
 
 /// Holds the live dining hours. Reads are synchronous because widgets, notifications
 /// and the countdown all ask for the schedule far more often than it changes.
-public final class ScheduleStore: @unchecked Sendable {
+public nonisolated final class ScheduleStore: @unchecked Sendable {
     public static let shared = ScheduleStore()
 
     private static let appGroupID = "group.sh.dunkirk.wasup-chucks"
